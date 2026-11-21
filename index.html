@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#232522"><title>Gargalab · Sintetizador de risadas</title><link rel="stylesheet" href="style.css">
+<body><main><header><b><span class="logo">k/</span> GARGALAB</b><span>INSTRUMENTO DIGITAL &nbsp; / &nbsp; BR</span></header>
+<section class="cover"><div><small>DISCO DE BOLSO &nbsp; · &nbsp; VOL. 01</small><h1>O lado B<br>do kkk<span>.</span></h1><p>Uma risada de 1.024 bytes virou um disco de 16 faixas. Escolha uma, aperte play e mexa na batida.</p></div><canvas id="disc" width="480" height="480" aria-label="Disco de vinil com sulcos desenhados a partir da faixa"></canvas></section>
+<section class="deck"><div class="heading"><div><small id="tracknum">FAIXA 01 / 16</small><h2 id="title">Riso de canto</h2></div><div class="nav"><button id="prev" aria-label="Faixa anterior">←</button><button id="next" aria-label="Próxima faixa">→</button></div></div>
+<div class="transport"><button id="play" class="primary" disabled>▶ Tocar</button><label>Tempo <input id="tempo" type="range" min="60" max="180" value="112"><output id="bpm" for="tempo">112 BPM</output></label></div>
+<div class="scroll"><div id="grid" aria-label="Sequenciador de 16 passos"></div></div>
+<p class="hint">Clique nos quadrados para ligar ou desligar sons. Cada coluna vale uma semicolcheia.</p>
+<div class="tools"><button id="wav">↓ Exportar faixa .wav</button><button id="save">↓ Salvar disco .txt</button><button id="load">↑ Abrir disco .txt</button><input id="file" type="file" accept=".txt,text/plain" hidden></div><p id="status" role="status">Lendo risadas.txt…</p></section>
+<footer><b>GARGALAB</b><span>4 VOZES &nbsp; × &nbsp; 16 PASSOS &nbsp; × &nbsp; 16 FAIXAS</span></footer></main><script src="engine.js"></script><script src="app.js"></script></body></html>
