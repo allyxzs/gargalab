@@ -1,0 +1,13 @@
+{
+  "description": "Sintetizador de risadas: um disco de 16 faixas gravado em 1.024 letras k",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "gargalab",
+  "private": true,
+  "scripts": {
+    "check": "node --check engine.js && node --check app.js",
+    "test": "node --test tests/engine.test.js"
+  },
+  "version": "1.0.0"
+}
