@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Sintaxe
+        run: npm run check
+      - name: Testes do motor
+        run: npm test
+      - name: Smoke test de renderização
+        run: |
+          node -e "const fs=require('fs');const G=require('./engine.js');const s=fs.readFileSync('risadas.txt','utf8');const a=G.render(s,0,112);if(a.length!==47250)process.exit(1);console.log('loop ok:',a.length,'samples')"
